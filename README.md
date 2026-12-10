@@ -30,7 +30,7 @@
 
 ### 1. Клонирование репозитория
 ```bash
-git clone https://github.com
+git clone https://github.com/Def1ks/MysteryGo-backend
 cd MysteryGo-backend
 ```
 
