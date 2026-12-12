@@ -1,0 +1,69 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "MysteryGo API",
+  "dateExported": "2026-12-12T10:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "name": "1. Healthcheck",
+      "url": "http://localhost:8080/api/health",
+      "method": "GET",
+      "sortNum": 10000
+    },
+    {
+      "name": "2. Spin Place (Kazan Food)",
+      "url": "http://localhost:8080/api/spin",
+      "method": "POST",
+      "sortNum": 20000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"telegram_id\": 123456,\n  \"city\": \"kazan\",\n  \"mood\": \"food\",\n  \"budget\": 2000,\n  \"company\": 2,\n  \"lat\": 55.7961,\n  \"lng\": 49.1064,\n  \"transport\": \"walk\",\n  \"max_travel_min\": 60\n}"
+      }
+    },
+    {
+      "name": "3. Accept History",
+      "url": "http://localhost:8080/api/history/1/accept",
+      "method": "POST",
+      "sortNum": 30000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"telegram_id\": 123456\n}"
+      }
+    },
+    {
+      "name": "4. Send Feedback",
+      "url": "http://localhost:8080/api/feedback",
+      "method": "POST",
+      "sortNum": 40000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"history_id\": 1,\n  \"telegram_id\": 123456,\n  \"rating\": 5,\n  \"comment\": \"Отличное место!\"\n}"
+      }
+    },
+    {
+      "name": "5. Get User History",
+      "url": "http://localhost:8080/api/history?telegram_id=123456",
+      "method": "GET",
+      "sortNum": 50000
+    }
+  ]
+}

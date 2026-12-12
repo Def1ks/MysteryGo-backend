@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: mysterygo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mysterygo
+      POSTGRES_PASSWORD: mysterygo_password
+      POSTGRES_DB: mysterygo
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./migrations/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./migrations/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mysterygo -d mysterygo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: mysterygo-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://mysterygo:mysterygo_password@db:5432/mysterygo?sslmode=disable
+      DEBUG: "true"
+      PORT: "8080"
+
+volumes:
+  postgres_data:
