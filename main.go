@@ -16,9 +16,7 @@ func main() {
 	_ = godotenv.Load()
 
 	token := os.Getenv("BOT_TOKEN")
-	if token == "" {
-		log.Fatal("BOT_TOKEN required")
-	}
+	isDebug := os.Getenv("DEBUG") == "true"
 	webAppURL := os.Getenv("WEBAPP_URL")
 	port := os.Getenv("PORT")
 	if port == "" {
@@ -30,14 +28,21 @@ func main() {
 	}
 	defer CloseDB()
 
-	bot, err := tgbotapi.NewBotAPI(token)
-	if err != nil {
-		log.Fatal(err)
+	if token == "" || token == "123456:ABC..." {
+		if !isDebug {
+			log.Fatal("BOT_TOKEN required in production mode (DEBUG=false)")
+		}
+		log.Println("WARN: BOT_TOKEN not set or dummy, running in HTTP API-only mode")
+	} else {
+		bot, err := tgbotapi.NewBotAPI(token)
+		if err != nil {
+			log.Fatal(err)
+		}
+		bot.Debug = isDebug
+		log.Printf("Bot @%s", bot.Self.UserName)
+		go StartBot(bot, webAppURL)
 	}
-	bot.Debug = os.Getenv("DEBUG") == "true"
-	log.Printf("Bot @%s", bot.Self.UserName)
 
-	go StartBot(bot, webAppURL)
 	RegisterRoutes()
 
 	StartFeedbackWorker(10*time.Minute, 3*time.Hour)
